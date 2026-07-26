@@ -6,6 +6,7 @@ OSX64/
 Linux64/
 Debug/
 Release/
+Backup/
 __astore/
 __history/
 __recovery/
@@ -21,16 +22,17 @@ __recovery/
 *.identcache
 *.stat
 
-# Executables and libraries (uncomment if you want to commit release binaries)
+# Executables and libraries
+# These are attached to GitHub Releases separately, not committed here
 *.exe
 *.dll
 
-# Local user settings (per-machine, not shareable)
+# Local user settings
 *.local
 *.dsk
 *.otares
 
-# Delphi backup files
+# Delphi backup and temp files
 *.~*
 *.dproj.local
 *.groupproj.local

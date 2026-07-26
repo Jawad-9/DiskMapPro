@@ -1,10 +1,17 @@
 # DiskMap Pro
 
 <p align="center">
-  <img src="docs/screenshots/01-main-window.png" width="900" alt="DiskMap Pro main window after a completed C: drive scan">
+  <img src="docs/screenshots/01-main-window.png" width="900" alt="DiskMap Pro main window">
 </p>
 
-<p align="center"><em>A modern Windows disk space analyzer built with Delphi 12, featuring multithreaded scanning, real-time analysis, live search, and professional reporting.</em></p>
+<p align="center"><em>A Windows disk space analyzer built with Delphi 12. Multithreaded scanning, in-memory search, CSV and HTML reports.</em></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
+  <img src="https://img.shields.io/badge/platform-Windows-lightgrey" alt="Windows">
+  <img src="https://img.shields.io/badge/Delphi-12-red" alt="Delphi 12">
+  <img src="https://img.shields.io/badge/language-Object%20Pascal-orange" alt="Object Pascal">
+</p>
 
 <p align="center">
   <img src="docs/screenshots/05-html-report.png" width="600" alt="Generated HTML report">
@@ -12,138 +19,101 @@
 
 ---
 
-## Project Highlights
+## Highlights
 
-- Built with **Delphi 12** (Object Pascal), targeting Windows 32-bit
-- Responsive **multithreaded scanning** with pause / resume / cancel
-- Validated on a real-world dataset:
-  - **~790,000** files
-  - **~150,000** folders
-  - **~796 GB** scanned
-- Clean **layered architecture** (Forms / Engines / Services / Models / Utils)
-- Generates professional **CSV** and **HTML** reports
-- **16 units**, strict separation of concerns, documented ownership model
-- Full engineering review available in [CODE_REVIEW.md](CODE_REVIEW.md)
+- **Multithreaded scanning** with pause, resume, and cancel
+- **In-memory search** across the full scanned tree, debounced live
+- **Recursive folder statistics** with top-100 largest files and folders
+- **CSV and HTML export** — Excel-friendly CSV, self-contained HTML report
+- **Layered architecture** — Models, Services, Engines, Utils, Forms
+- **Validated on real workloads**: 790,000 files, 150,000 folders, 796 GB
+
+Full engineering review in [CODE_REVIEW.md](CODE_REVIEW.md).
 
 ---
 
 ## Features
 
 ### Scanning
-
-- Multithreaded recursive scanning that keeps the UI responsive
+- Multithreaded recursive scanning with a responsive UI
 - Pause, resume, and cancel mid-scan
-- Live progress counters (files, folders, elapsed time) at 150 ms
-- Junction/reparse point detection to prevent infinite loops
-- Graceful handling of access-denied folders
+- Live progress counters polled at 150 ms
+- Reparse point detection to prevent loops
+- Access-denied folders counted, scan continues
 
 ### Analysis
-
-- Recursive folder statistics (total size, file count, folder count)
-- Top-100 largest files across the whole scan
+- Recursive size, file count, and folder count on every folder
+- Top-100 largest files across the scan
 - Top-100 largest folders by recursive size
-- Live in-memory search across every scanned file and folder
-- Optional full-path matching for search
-- Sub-second result caps prevent UI lag on huge scans
+- Live in-memory substring search across every file and folder
+- Optional full-path matching
 
 ### Export
-
 - Multi-file CSV export (Summary, Largest Files, Largest Folders, optional Folder Listing)
 - UTF-8 with BOM, Excel-friendly
 - Both raw-bytes and human-readable size columns
-- Self-contained HTML report with embedded CSS (no external assets)
-- Modern styling: purple gradient header, card layout, sticky table headers
+- Self-contained HTML report with embedded CSS
 
 ### User Experience
-
-- Windows shell icons for every file type via `SHGetFileInfo`
-- Natural sorting via `StrCmpLogicalW` (File2 sorts before File10)
-- Native Windows sort arrows on column headers
-- Full keyboard shortcut support: **Ctrl+F**, **F5**, **Ctrl+E**, **Esc**, **Enter**, **Backspace**
-- Per-view column sorting with smart defaults
+- Windows shell icons for all file types
+- Natural sorting (File2 before File10)
+- Native sort arrows on column headers
+- Keyboard shortcuts: Ctrl+F, F5, Ctrl+E, Esc, Enter, Backspace
+- Per-view column sorting with sensible defaults
 - Auto-sizing Path column
-- Empty-state overlays instead of blank controls
-- Responsive layout with adjustable splitter
+- Empty-state overlays
 
 ---
 
 ## Screenshots
 
-### 1. Main window after scanning C:\
+<details>
+<summary>Largest Files</summary>
+<img src="docs/screenshots/02-largest-files.png" alt="Largest Files view">
+</details>
 
-<p align="center">
-  <img src="docs/screenshots/01-main-window.png" width="850" alt="Main window after scan">
-</p>
+<details>
+<summary>Largest Folders</summary>
+<img src="docs/screenshots/03-largest-folders.png" alt="Largest Folders view">
+</details>
 
-Explorer-style tree on the left, sortable list on the right, live status bar summary at the bottom.
+<details>
+<summary>Live search</summary>
+<img src="docs/screenshots/04-search.png" alt="Live search">
+</details>
 
-### 2. Largest Files
-
-<p align="center">
-  <img src="docs/screenshots/02-largest-files.png" width="850" alt="Largest Files view">
-</p>
-
-Top-100 files across the scan, sorted descending by size. Double-click any row to jump to the file's folder.
-
-### 3. Largest Folders
-
-<p align="center">
-  <img src="docs/screenshots/03-largest-folders.png" width="850" alt="Largest Folders view">
-</p>
-
-Top-100 folders by recursive size. Columns adapt to show File Count and Folder Count.
-
-### 4. Live search
-
-<p align="center">
-  <img src="docs/screenshots/04-search.png" width="850" alt="Live search results">
-</p>
-
-Type into the search box and results appear after a 200 ms debounce. Substring match, case-insensitive, natural-sorted, folders first.
-
-### 5. Generated HTML report
-
-<p align="center">
-  <img src="docs/screenshots/05-html-report.png" width="850" alt="Generated HTML report">
-</p>
-
-Self-contained single-file report. Portable, printable, embeddable in any repo or email.
+<details>
+<summary>Generated HTML report</summary>
+<img src="docs/screenshots/05-html-report.png" alt="Generated HTML report">
+</details>
 
 ---
 
-## Getting Started
+## Getting started
 
 ### Requirements
-
 - Windows 10 or 11
-- **Delphi 12 Community Edition** (free) or higher — only needed to build from source
+- Delphi 12 Community Edition or higher — only needed to build from source
 
 ### Build from source
-
 ```bash
 git clone https://github.com/jawad-9/DiskMapPro.git
 ```
-
 1. Open `Source\DiskMapPro.dproj` in Delphi
-2. Ensure the target is set to **Windows 32-bit**
+2. Set the target platform to **Windows 32-bit**
 3. **Project → Build**
 4. Run with F9
 
 ### Just run it
-
-Download the latest `DiskMapPro.exe` from the [Releases](../../releases) page.
-
-Single-file executable — no installer, no dependencies.
+Download `DiskMapPro.exe` from the [Releases](../../releases) page. Single-file executable, no installer required.
 
 ---
 
 ## Architecture
 
-Strictly layered. Every unit has one reason to change.
-
 ```mermaid
 flowchart TD
-    Forms["<b>Forms</b> (VCL)<br/>MainForm, ExportDialog"]
+    Forms["<b>Forms</b><br/>MainForm, ExportDialog"]
     Engines["<b>Engines</b><br/>Scan, Statistics, Export, Search"]
     Services["<b>Services</b><br/>FileSystemService"]
     Models["<b>Models</b><br/>ScanResult, FolderInfo, FileInfo,<br/>ScanSummary, StatisticsResult, DriveInfo"]
@@ -158,52 +128,43 @@ flowchart TD
     Services -->|creates| Models
 ```
 
-- **Models** are pure data. No I/O, no VCL, no engine knowledge.
-- **Services** interface with the OS in ways that don't fit the scan/analysis loop (drive enumeration).
-- **Engines** operate on models. Each has one job: scan, compute statistics, export, or search.
-- **Forms** coordinate. User actions in, engine calls out, results displayed. No business logic.
+- **Models** are pure data. No I/O, no VCL.
+- **Services** interface with the OS outside the scan loop.
+- **Engines** operate on models. One job each: scan, statistics, export, search.
+- **Forms** coordinate — user actions in, engine calls out, results displayed.
 - **Utils** are stateless helpers with no project dependencies.
 
-No engine imports a form. No model imports an engine. Full ownership rules, threading contract, and exception-safety audit are documented in [CODE_REVIEW.md](CODE_REVIEW.md).
+No engine imports a form. No model imports an engine. Full ownership rules and threading contract are documented in [CODE_REVIEW.md](CODE_REVIEW.md).
 
 ---
 
 ## Roadmap
 
-### Completed
-
+**Completed**
 - [x] Multithreaded background scanning
-- [x] In-memory filesystem model
 - [x] Recursive folder statistics
-- [x] Largest Files view
-- [x] Largest Folders view
-- [x] Explorer-style navigation
+- [x] Largest Files and Largest Folders views
 - [x] Live in-memory search
 - [x] Column sorting with natural sort
-- [x] CSV export (multi-file)
-- [x] HTML report generation
-- [x] Pause / Resume / Cancel scans
-- [x] Live progress reporting
+- [x] CSV and HTML export
+- [x] Pause, resume, and cancel scans
 - [x] Windows shell icons
 - [x] Keyboard shortcuts
-- [x] UI polish and empty states
 
-### Planned
-
-- [ ] File Type Analysis (extension breakdown)
-- [ ] Duplicate File Finder
-- [ ] File / Folder deletion
+**Planned**
+- [ ] File type analysis (extension breakdown)
+- [ ] Duplicate file finder
+- [ ] File and folder deletion
 - [ ] Long-path support (`\\?\` prefix)
-- [ ] Unit tests (DUnitX)
-- [ ] Settings persistence
+- [ ] Unit tests
 
 ---
 
 ## Documentation
 
-- [CODE_REVIEW.md](CODE_REVIEW.md) — engineering review with ownership audit, threading model, and architecture assessment
+- [CODE_REVIEW.md](CODE_REVIEW.md) — engineering review with ownership audit, threading model, architecture assessment
 - [CHANGELOG.md](CHANGELOG.md) — release history
-- [CONTRIBUTING.md](CONTRIBUTING.md) — how to report bugs, suggest features, or contribute code
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute
 
 ---
 
@@ -217,6 +178,4 @@ MIT — see [LICENSE](LICENSE).
 
 **Jawad** — Computer Science student at Yanbu Industrial College, Saudi Arabia.
 
-Built as a portfolio project. Feedback and contributions welcome.
-
-- GitHub: [@jawad-9](https://github.com/jawad-9)
+GitHub: [@jawad-9](https://github.com/jawad-9)
