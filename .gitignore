@@ -1,0 +1,50 @@
+# Delphi build outputs
+Win32/
+Win64/
+OSX32/
+OSX64/
+Linux64/
+Debug/
+Release/
+__astore/
+__history/
+__recovery/
+
+# Compiled units and resources
+*.dcu
+*.dcp
+*.bpl
+*.map
+*.drc
+*.rsm
+*.tds
+*.identcache
+*.stat
+
+# Executables and libraries (uncomment if you want to commit release binaries)
+*.exe
+*.dll
+
+# Local user settings (per-machine, not shareable)
+*.local
+*.dsk
+*.otares
+
+# Delphi backup files
+*.~*
+*.dproj.local
+*.groupproj.local
+
+# History and recovery
+_history/
+_recovery/
+
+# IDE state
+*.suo
+.vs/
+.idea/
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
